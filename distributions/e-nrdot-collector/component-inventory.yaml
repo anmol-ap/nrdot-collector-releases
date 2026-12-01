@@ -39,6 +39,7 @@ receivers:
   sqlqueryreceiver: [DB]
 
 processors:
+  nrserviceidprocessor: [eBPF-host, eBPF-k8s]
   adaptivetelemetryprocessor: [ATP]
   attributesprocessor: [eBPF-host, eBPF-k8s, Core]
   batchprocessor: [eBPF-host, eBPF-k8s, Core]
@@ -62,6 +63,7 @@ connectors:
   routingconnector: [eBPF-k8s, Core]
 
 extensions:
+  nrserviceidextension: [eBPF-host, eBPF-k8s]
   healthcheckextension: [eBPF-host, eBPF-k8s, Core]
   observer/dockerobserver: [OHI]
   observer/hostobserver: [OHI]

@@ -130,14 +130,12 @@ Each `build.sh` run overwrites `_build/e-nrdot-collector`; copy a binary out bef
 
 ### Image
 
-> **TODO (P3): placeholder, not tested yet.** Replace with the verified steps once the image is built and pushed to the selected registry. Don't push to a `newrelic` registry until publishing is approved.
+POC images are built outside goreleaser with `scripts/build/build-poc-image.sh`, which mirrors the `dockers` + `docker_manifests` sections of `.goreleaser.yaml`. It builds one image per arch from prebuilt Linux binaries (`<tag>-amd64`, `<tag>-arm64`), and with `-p` pushes them and creates the manifest list `<tag>`. Don't push to a `newrelic` registry until publishing is approved.
 
 ```bash
-# build context: the Linux binary (named e-nrdot-collector), config.yaml and the Dockerfile
-CTX=$(mktemp -d)
-cp distributions/e-nrdot-collector/_build/e-nrdot-collector distributions/e-nrdot-collector/config.yaml \
-   distributions/e-nrdot-collector/Dockerfile "$CTX"/
-docker buildx build --platform linux/amd64 -t "<REGISTRY>/e-nrdot-collector:<version>-poc.<n>" "$CTX" --push
-# local kind cluster instead of a registry:
-#   docker buildx build ... --load && kind load docker-image <image> --name <cluster>
+# binaries from "Build" step 1, one per arch, copied out as <dir>/e-nrdot-collector-{amd64,arm64}
+./scripts/build/build-poc-image.sh -d e-nrdot-collector -r <REGISTRY> -t <tag> -b <dir>      # local only
+docker run --rm -e NEW_RELIC_LICENSE_KEY=x <REGISTRY>/e-nrdot-collector:<tag>-amd64 \
+  validate --config /etc/e-nrdot-collector/config.yaml
+./scripts/build/build-poc-image.sh -d e-nrdot-collector -r <REGISTRY> -t <tag> -b <dir> -p   # push + manifest list
 ```
