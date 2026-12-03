@@ -66,7 +66,7 @@ replaces:
   # Why: Fixes CVE-2026-78669; can be removed when contrib and core components pull in >= v0.60.0
   - golang.org/x/net v0.59.0 => golang.org/x/net v0.60.0
   # Why: nrserviceid (NR-642957) is not released yet; pinned to the branch hsinghlodha/NR-642957/nr-service-id-extension
-  # (commit 5d0f0031f). Remove once newrelic-forks tags these modules.
-  - github.com/newrelic-forks/opentelemetry-collector-contrib/extension/nrserviceidextension => github.com/harshit-ap/opentelemetry-collector-contrib/extension/nrserviceidextension v0.0.0-20261201081005-5d0f0031fe4f
-  - github.com/newrelic-forks/opentelemetry-collector-contrib/processor/nrserviceidprocessor => github.com/harshit-ap/opentelemetry-collector-contrib/processor/nrserviceidprocessor v0.0.0-20261201081005-5d0f0031fe4f
-  - github.com/newrelic-forks/opentelemetry-collector-contrib/pkg/nrserviceid => github.com/harshit-ap/opentelemetry-collector-contrib/pkg/nrserviceid v0.0.0-20261201081005-5d0f0031fe4f
+  # (commit d9548f137). Remove once newrelic-forks tags these modules.
+  - github.com/newrelic-forks/opentelemetry-collector-contrib/extension/nrserviceidextension => github.com/harshit-ap/opentelemetry-collector-contrib/extension/nrserviceidextension v0.0.0-20261203100911-d9548f137e41
+  - github.com/newrelic-forks/opentelemetry-collector-contrib/processor/nrserviceidprocessor => github.com/harshit-ap/opentelemetry-collector-contrib/processor/nrserviceidprocessor v0.0.0-20261203100911-d9548f137e41
+  - github.com/newrelic-forks/opentelemetry-collector-contrib/pkg/nrserviceid => github.com/harshit-ap/opentelemetry-collector-contrib/pkg/nrserviceid v0.0.0-20261203100911-d9548f137e41
