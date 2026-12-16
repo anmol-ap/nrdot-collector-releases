@@ -40,6 +40,7 @@ receivers:
 
 processors:
   nrserviceidprocessor: [eBPF-host, eBPF-k8s]
+  profilevalueprocessor: [eBPF-host, eBPF-k8s]
   adaptivetelemetryprocessor: [ATP]
   attributesprocessor: [eBPF-host, eBPF-k8s, Core]
   batchprocessor: [eBPF-host, eBPF-k8s, Core]
