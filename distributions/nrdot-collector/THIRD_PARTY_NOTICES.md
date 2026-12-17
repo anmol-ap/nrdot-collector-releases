@@ -12,6 +12,22 @@ can be found at https://github.com/newrelic/nrdot-collector-releases.
 
 
 
+## [github.com/harshit-ap/opentelemetry-collector-contrib/extension/nrserviceidextension](https://github.com/harshit-ap/opentelemetry-collector-contrib)
+
+Distributed under the following license(s):
+
+* Apache-2.0
+
+
+
+## [github.com/harshit-ap/opentelemetry-collector-contrib/processor/nrserviceidprocessor](https://github.com/harshit-ap/opentelemetry-collector-contrib)
+
+Distributed under the following license(s):
+
+* Apache-2.0
+
+
+
 ## [github.com/newrelic-forks/opentelemetry-collector-contrib/receiver/nrmysqlreceiver](https://github.com/newrelic-forks/opentelemetry-collector-contrib)
 
 Distributed under the following license(s):
