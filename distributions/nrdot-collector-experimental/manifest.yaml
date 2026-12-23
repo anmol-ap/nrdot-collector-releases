@@ -88,3 +88,9 @@ replaces:
   # The gomod version v0.166.1 above is a placeholder (no such tag yet); this replace overrides it.
   # Remove this replace once newrelic-forks tags the module, and set the gomod version above to that tag.
   - github.com/newrelic-forks/opentelemetry-collector-contrib/processor/profilevalueprocessor => github.com/manoj-k2/opentelemetry-collector-contrib/processor/profilevalueprocessor v0.0.0-20261216163059-bf2e3dbe7f9d
+  # Why: TEST-ONLY (NR-640559). pdata exports profiles resource/scope attributes as string-table (gRPC since v1.69 / collector v0.163)
+  # references (key_strindex / string_value_strindex); New Relic otlp-ingest reads only text keys and drops them.
+  # Pinned to manoj-k2/opentelemetry-collector branch manoj-k2/NR-640559/pdata-profiles-text-attrs (commit a8224f258),
+  # which is pdata/v1.72.0 with ConvertProfilesToReferences disabled. Receivers still resolve incoming references.
+  # Remove once the New Relic backend resolves string-table references.
+  - go.opentelemetry.io/collector/pdata => github.com/manoj-k2/opentelemetry-collector/pdata v0.0.0-20261223135744-a8224f258b71
