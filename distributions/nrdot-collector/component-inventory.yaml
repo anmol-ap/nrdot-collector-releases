@@ -23,6 +23,7 @@
 #   eBPF       - eBPF agent (service identity for telemetry from the eBPF agent, eBPF profiler, and OBI)
 
 receivers:
+  apachereceiver: [OHI-apache]
   awsecscontainermetricsreceiver: [OHI-ecs]
   dockerstatsreceiver: [OHI-docker]
   elasticsearchreceiver: [OHI-elasticsearch]
@@ -33,6 +34,8 @@ receivers:
   kafkametricsreceiver: [OHI-kafka]
   kafkareceiver: [OHI-kafka]
   kubeletstatsreceiver: [OHI, k8s]
+  memcachedreceiver: [OHI-memcached]
+  mongodbreceiver: [OHI-mongodb]
   nginxreceiver: [OHI-nginx]
   nrmysqlreceiver: [DB-mysql]
   nroracledbreceiver: [DB-oracle]
